@@ -26,6 +26,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         .build(k);
 
     let model = Select::new("model", MODELS)
+        .label("Model")
         .current(Some(&s.model))
         .open(s.open == Some("model"))
         .on_toggle(|s: &mut State| {
