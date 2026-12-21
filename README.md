@@ -34,12 +34,16 @@ Debug builds include Rune's headless CLI — render, inspect, and drive the app 
 ./target/debug/rune-boilerplate --list-scenes
 ```
 
+## Design system
+
+UI is built from [`rune-kit`](https://github.com/anomalyco/rune/tree/dev/crates/rune-kit) — ~70 themable components (Button, Switch, Select, Dialog, Table, Tree, Markdown, DiffView, app shell…) — on the OpenCode theme: `rune_theme_opencode::kit(dark)` returns the token `Kit` every component reads. Try every component live at [anoma.ly/rune/components](https://anoma.ly/rune/components/).
+
 ## Layout
 
 - `src/main.rs` — app entry: `State`, `AppSpec`, scenes, headless test
-- `src/view.rs` — the view function (live-patchable under `rune dev`)
+- `src/view.rs` — the view function, built from kit components (live-patchable under `rune dev`)
 - `rune.toml` — `rune dev` patch paths and bin
-- `Cargo.toml` — `rune` pinned by git rev; `hot` feature for `rune dev`
+- `Cargo.toml` — `rune` + `rune-kit` + `rune-theme-opencode` pinned by git rev; `hot` feature for `rune dev`
 
 ## Rune pin
 

@@ -4,15 +4,33 @@ mod view;
 
 use rune::AppSpec;
 
+/// Demo options for the kit `Select`.
+pub const MODELS: &[&str] = &["glm-5.3", "glm-5.3-air", "glm-5.4"];
+
 #[derive(Default)]
 pub struct State {
+    /// The kit `Switch`.
     pub on: bool,
+    /// Kit `Button` press count.
+    pub presses: u32,
+    /// Kit `Select` choice.
+    pub model: String,
+    /// Which keyed overlay is open; `Select` menus mount above the body.
+    pub open: Option<&'static str>,
 }
 
 fn main() {
     rune::run(AppSpec::<State> {
-        scenes: &[("on", |s| s.on = true)],
-        ..AppSpec::new("Rune Boilerplate", (360.0, 220.0), State::default, view::view)
+        scenes: &[
+            ("on", |s| s.on = true),
+            ("menu", |s| s.open = Some("model")),
+            ("picked", |s| {
+                s.on = true;
+                s.presses = 7;
+                s.model = MODELS[2].into();
+            }),
+        ],
+        ..AppSpec::new("Rune Boilerplate", (420.0, 320.0), State::default, view::view)
     });
 }
 
@@ -22,29 +40,17 @@ mod tests {
     use rune::{Env, Runtime};
 
     #[test]
-    fn tapping_the_switch_springs_the_knob_across() {
-        let env = Env {
-            system_dark: true,
-            scale: 2.0,
-        };
-        let mut rt = Runtime::new(State::default(), view::view, (360.0, 220.0), env);
+    fn tapping_the_kit_switch_flips_state() {
+        let env = Env { system_dark: true, scale: 2.0 };
+        let mut rt = Runtime::new(State::default(), view::view, (420.0, 320.0), env);
         rt.frame(0.0);
-        let knob_x = |rt: &Runtime<State>| rt.presented("knob").unwrap().0[0];
-        let off = knob_x(&rt);
 
-        let (x, y) = rt.find("switch").unwrap();
+        let (x, y) = rt.find("lights").unwrap();
         rt.pointer_down(x, y);
         rt.pointer_up(x, y);
-        for _ in 0..6 {
+        for _ in 0..3 {
             rt.frame(1.0 / 60.0);
         }
-        assert!(rt.state.on);
-        let mid = knob_x(&rt);
-        for _ in 0..60 {
-            rt.frame(1.0 / 60.0);
-        }
-        let on = knob_x(&rt);
-        assert!(off < mid && mid < on, "knob travels: {off} -> {mid} -> {on}");
-        assert!((on - off - 16.0).abs() < 0.01);
+        assert!(rt.state.on, "tapping the switch should flip it on");
     }
 }

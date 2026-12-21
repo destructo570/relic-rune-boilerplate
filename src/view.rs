@@ -1,49 +1,51 @@
-//! View function for the app.
+//! View built from `rune-kit` design-system components on the OpenCode theme.
 //! Under `rune dev`, edits to function bodies in this file patch live without restarting.
 
-use rune::tok::{self, motion, type_};
-use rune::{Cx, El, col, el, text};
+use rune::{Cx, El, Tx, col, text};
+use rune_kit::{Button, ButtonVariant, Select, Switch};
 
-use crate::State;
+use crate::{MODELS, State};
 
 pub fn view(s: &State, cx: &mut Cx<State>) -> El {
-    let dark = cx.system_dark();
-    let t = tok::theme(dark);
+    let k = rune_theme_opencode::kit(cx.system_dark());
+    let mut layer = Vec::new(); // anchored overlays (the Select menu) mount above the body
 
     let title = text(if s.on { "Lights on" } else { "Lights off" })
-        .font(type_::TITLE)
-        .color(t.text);
+        .font(k.ty.ui_medium)
+        .color(k.c.text_base);
 
-    let knob = el()
-        .key("knob")
-        .size(18.0, 18.0)
-        .radius(9.0)
-        .fill(t.knob)
-        .absolute(if s.on { 18.0 } else { 2.0 }, 2.0);
+    let counter = Button::new(format!("Pressed {}×", s.presses))
+        .variant(ButtonVariant::Contrast)
+        .on_press(|s: &mut State| s.presses += 1)
+        .build(k);
 
-    let switch = el()
-        .key("switch")
-        .role("switch")
+    let lights = Switch::new(s.on)
+        .key("lights")
         .label("Lights")
-        .checked(s.on)
-        .focusable(true)
-        .size(38.0, 22.0)
-        .radius(11.0)
-        .fill(if s.on {
-            tok::accent(0, dark)
-        } else {
-            t.control_off
-        })
-        .motion(motion::SNAPPY)
-        .on_press(|s: &mut State| s.on = !s.on)
-        .child(knob);
+        .on_toggle(|s: &mut State| s.on = !s.on)
+        .build(k);
 
-    col()
+    let model = Select::new("model", MODELS)
+        .current(Some(&s.model))
+        .open(s.open == Some("model"))
+        .on_toggle(|s: &mut State| {
+            s.open = if s.open == Some("model") { None } else { Some("model") }
+        })
+        .on_close(|s: &mut State| s.open = None)
+        .on_choose(|s: &mut State, v: &str, _: &mut Tx| s.model = v.into())
+        .build(k, &mut layer);
+
+    let body = col()
         .w_full()
         .h_full()
         .center()
         .gap(16.0)
-        .fill(t.bg)
+        .fill(k.c.page)
         .child(title)
-        .child(switch)
+        .child(counter)
+        .child(lights)
+        .child(model);
+
+    // Mount the body with any open overlays above it.
+    rune_kit::root(body, layer)
 }

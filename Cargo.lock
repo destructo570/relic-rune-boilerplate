@@ -219,6 +219,8 @@ name = "rune-boilerplate"
 version = "0.1.0"
 dependencies = [
  "rune",
+ "rune-kit",
+ "rune-theme-opencode",
 ]
 
 [[package]]
@@ -365,6 +367,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "rune-headless"
+version = "0.0.1"
+source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
+dependencies = [
+ "rune",
+]
+
+[[package]]
+name = "rune-highlights"
+version = "0.0.1"
+source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
+dependencies = [
+ "js-sys",
+ "procwatch",
+ "rune-core",
+ "rune-unicode",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "rune-host"
 version = "0.0.1"
 source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
@@ -441,6 +464,28 @@ source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655
 name = "rune-justify"
 version = "0.1.0"
 source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
+
+[[package]]
+name = "rune-kit"
+version = "0.0.1"
+source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
+dependencies = [
+ "rune-kit-core",
+]
+
+[[package]]
+name = "rune-kit-core"
+version = "0.0.1"
+source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
+dependencies = [
+ "procwatch",
+ "rune",
+ "rune-core",
+ "rune-headless",
+ "rune-highlights",
+ "rune-motion",
+ "rune-unicode",
+]
 
 [[package]]
 name = "rune-layout"
@@ -779,6 +824,16 @@ dependencies = [
  "rune-objc",
  "rune-unicode",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "rune-theme-opencode"
+version = "0.0.1"
+source = "git+https://github.com/anomalyco/rune?rev=ff611433f2dd67b660a38bca3655eb675038581e#ff611433f2dd67b660a38bca3655eb675038581e"
+dependencies = [
+ "rune",
+ "rune-json",
+ "rune-kit-core",
 ]
 
 [[package]]
