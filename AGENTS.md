@@ -32,7 +32,7 @@ Done means: tests pass, both snapshots render, and the tree shows every focusabl
 - Build standard controls from `rune-kit` components; use raw `el()`/`col()` only for custom pieces.
 - Give every interactive element a `.key("...")` and an accessible name (`.label(..)` or `.help(..)`).
 - Add a scene to `AppSpec::scenes` for every user-visible state worth screenshotting.
-- Conversion queue: the accessible-name rule becomes a `cargo test` that walks `Runtime::accessibility_json()` and fails on any focusable element without a name.
+- Conversion queue: empty. The accessible-target audit landed as `accessibility_audit_passes_in_every_scene` (runs inside `cargo test`, all scenes, WCAG 2.2 AA rules via `Runtime::a11y_audit`).
 
 ## Corrections become checks
 

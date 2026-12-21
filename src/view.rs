@@ -2,7 +2,7 @@
 //! Under `rune dev`, edits to function bodies in this file patch live without restarting.
 
 use rune::{Cx, El, Tx, col, text};
-use rune_kit::{Button, ButtonVariant, Select, Switch};
+use rune_kit::{Button, ButtonVariant, ControlSize, Select, Switch};
 
 use crate::{MODELS, State};
 
@@ -20,6 +20,7 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         .build(k);
 
     let lights = Switch::new(s.on)
+        .control_size(ControlSize::Regular)
         .key("lights")
         .label("Lights")
         .on_toggle(|s: &mut State| s.on = !s.on)

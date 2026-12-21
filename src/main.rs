@@ -53,4 +53,26 @@ mod tests {
         }
         assert!(rt.state.on, "tapping the switch should flip it on");
     }
+
+    #[test]
+    fn accessibility_audit_passes_in_every_scene() {
+        let scenes: &[(&str, fn(&mut State))] = &[
+            ("on", |s| s.on = true),
+            ("menu", |s| s.open = Some("model")),
+            ("picked", |s| {
+                s.on = true;
+                s.presses = 7;
+                s.model = MODELS[2].into();
+            }),
+        ];
+        for (name, apply) in scenes {
+            let mut state = State::default();
+            apply(&mut state);
+            let env = Env { system_dark: true, scale: 2.0 };
+            let mut rt = Runtime::new(state, view::view, (420.0, 320.0), env);
+            rt.frame(0.0);
+            let issues = rt.a11y_audit();
+            assert!(issues.is_empty(), "scene {name}: {issues:?} a11y issues");
+        }
+    }
 }
