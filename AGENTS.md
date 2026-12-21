@@ -1,6 +1,6 @@
 # AGENTS.md — rune-boilerplate
 
-Rune desktop app boilerplate: `rune`, `rune-kit`, and `rune-theme-opencode`, all pinned to git rev `ff611433`. Rust 1.99.1 via `rust-toolchain.toml`. UI is built from `rune-kit` components on the OpenCode theme.
+Rune desktop app boilerplate: `rune`, `rune-kit`, and `rune-theme-opencode`, all pinned to git rev `ff611433`. Rust 1.99.1 via `rust-toolchain.toml`. UI is built from `rune-kit` components on the OpenCode theme. See `ARCHITECTURE.md` for the dependency stack, the which-file-do-I-touch table, and the view pattern.
 
 ## Verification (run before every commit)
 
@@ -17,11 +17,9 @@ rune check --pins-only                                           # after any dep
 
 Done means: tests pass, both snapshots render, and the tree shows every focusable element with both a role and an accessible name.
 
-## Layout
+## Upstream boundary
 
-- `src/main.rs` — `State`, `AppSpec`, scenes, headless tests
-- `src/view.rs` — view function; live-patchable under `rune dev` (patch paths in `rune.toml`)
-- `Cargo.toml` — the three git pins; keep them on one URL and one rev, bump them together
+`rune`, `rune-kit`, and `rune-theme-opencode` are git pins — no local copies exist to edit. A framework or component bug is filed on `anomalyco/rune`, never patched here. App code never hardcodes what a token or kit builder already provides.
 
 ## Conventions (judgment calls — the conversion queue)
 
